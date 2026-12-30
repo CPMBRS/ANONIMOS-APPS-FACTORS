@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empire Barber Shop</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:Arial}
+main{max-width:480px;margin:auto;padding:25px}
+h1{text-align:center;color:#d4af37}
+.card{background:#222;padding:20px;border-radius:15px}
+label{display:block;margin-top:14px}
+select,input,button{width:100%;padding:13px;margin-top:6px;border:0;border-radius:8px;box-sizing:border-box}
+button{background:#d4af37;color:#111;font-weight:bold;margin-top:22px}
+#resultado{margin-top:20px;background:#174d2b;padding:15px;border-radius:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Empire Barber Shop</h1>
+<p style="text-align:center">Reserva tu cita de forma rápida</p>
+<div class="card">
+<label>Servicio</label>
+<select id="servicio">
+<option value="Corte de cabello — Q50">Corte de cabello — Q50</option>
+<option value="Barba — Q30">Barba — Q30</option>
+<option value="Combo — Q70">Combo — Q70</option>
+</select>
+
+<label>Barbero</label>
+<select id="barbero">
+<option>Fredy</option>
+<option>Yeison</option>
+</select>
+
+<label>Fecha</label>
+<input id="fecha" type="date">
+
+<label>Hora</label>
+<input id="hora" type="time">
+
+<label>Nombre</label>
+<input id="nombre" placeholder="Escribe tu nombre">
+
+<label>Teléfono</label>
+<input id="telefono" type="tel" placeholder="Número de teléfono">
+
+<label>Forma de pago</label>
+<select id="pago">
+<option>Pago en el local</option>
+<option>Pago en línea</option>
+</select>
+
+<button onclick="reservar()">Confirmar cita</button>
+<div id="resultado"></div>
+</div>
+</main>
+<script>
+function reservar(){
+const servicio=document.getElementById("servicio");
+const barbero=document.getElementById("barbero");
+const pago=document.getElementById("pago");
+const resultado=document.getElementById("resultado");
+let f=document.getElementById("fecha").value;
+let h=document.getElementById("hora").value;
+let n=document.getElementById("nombre").value;
+if(!f||!h||!n){alert("Completa nombre, fecha y hora.");return}
+resultado.innerHTML=`<b>¡Cita solicitada!</b><br><br>
+${n}<br>${servicio.value}<br>Barbero: ${barbero.value}<br>
+${f} a las ${h}<br>Pago: ${pago.value}`;
+}
+</script>
+</body>
+</html>
